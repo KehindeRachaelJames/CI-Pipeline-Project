@@ -19,11 +19,12 @@ Dashboard supports repository listing, recent workflow runs, and manual `workflo
 `.github/workflows/pipelinehub-ci.yml` runs backend lint/tests and a frontend build on pushes and pull requests to `main`. It builds the backend Docker image and fails on Trivy CRITICAL or HIGH vulnerabilities. On pushes to `main`, after the scan passes, it publishes the image to Amazon ECR with both the commit SHA and `latest` tags.
 
 Configure these GitHub Actions settings before pushing to `main`:
-- Secret `AWS_ROLE_ARN`: IAM role ARN trusted for this repository's GitHub Actions OIDC identity.
+- Secret `AWS_ACCESS_KEY_ID`: access key ID for a dedicated IAM user with ECR push permissions.
+- Secret `AWS_SECRET_ACCESS_KEY`: secret access key for that IAM user.
 - Variable `AWS_REGION`: AWS region containing the ECR repository.
 - Variable `ECR_REPOSITORY`: existing ECR repository name.
 
-Grant the IAM role permission to authenticate to ECR and push image layers and image manifests. The workflow uses OIDC; it does not require long-lived AWS access keys.
+Grant the IAM user permission to authenticate to ECR and push image layers and image manifests. OIDC is preferable because it avoids long-lived credentials; if using access keys, never commit them, restrict the IAM user's permissions, and rotate or disable the keys regularly.
 
 ## Install pipeline in your application repository
 Copy `templates/application-ci.yml` to `.github/workflows/ci.yml`. It runs lint, tests, application compile, Docker build, Trivy vulnerability scan, and publishes to GHCR on pushes to `main`. The template assumes Python requirements files and a Dockerfile; adjust it for your app. GitHub Actions `GITHUB_TOKEN` is used for GHCR publishing.
