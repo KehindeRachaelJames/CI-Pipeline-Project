@@ -52,7 +52,7 @@ jobs:
           tags: pipelinehub-api:${{ github.sha }}
           load: true
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: pipelinehub-api:${{ github.sha }}
           format: table
