@@ -1,4 +1,4 @@
-# PipelineHub
+# PipelineHub Project
 A self-hosted CI/CD dashboard with React, FastAPI, PostgreSQL, Docker Compose and GitHub Actions.
 
 ## Quick start
